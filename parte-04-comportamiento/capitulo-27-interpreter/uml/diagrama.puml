@@ -1,0 +1,53 @@
+@startuml
+
+skinparam classAttributeIconSize 0
+
+interface Expresion {
+    + interpretar(contexto : Contexto) : boolean
+}
+
+class Variable {
+    - nombre : String
+    + interpretar(contexto : Contexto) : boolean
+}
+
+class ExpresionAnd {
+    - izquierda : Expresion
+    - derecha : Expresion
+    + interpretar(contexto : Contexto) : boolean
+}
+
+class ExpresionOr {
+    - izquierda : Expresion
+    - derecha : Expresion
+    + interpretar(contexto : Contexto) : boolean
+}
+
+class ExpresionNot {
+    - expresion : Expresion
+    + interpretar(contexto : Contexto) : boolean
+}
+
+class Contexto {
+    - variables : Map<String, Boolean>
+    + establecer(nombre : String, valor : boolean) : void
+    + obtener(nombre : String) : boolean
+}
+
+class Main
+
+Expresion <|.. Variable
+Expresion <|.. ExpresionAnd
+Expresion <|.. ExpresionOr
+Expresion <|.. ExpresionNot
+
+ExpresionAnd o--> "2" Expresion : operandos
+ExpresionOr o--> "2" Expresion : operandos
+ExpresionNot o--> "1" Expresion : operando
+
+Variable ..> Contexto : consulta
+
+Main ..> Expresion : construye y evalua
+Main ..> Contexto : configura
+
+@enduml

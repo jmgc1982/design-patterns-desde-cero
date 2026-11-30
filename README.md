@@ -91,7 +91,7 @@ La serie está organizada en **5 Partes y 31 Capítulos**.
 | 24 | [Memento](parte-04-comportamiento/capitulo-24-memento/README.md#-capítulo-24---memento) |
 | 25 | [Iterator](parte-04-comportamiento/capitulo-25-iterator/README.md#-capítulo-25---iterator) |
 | 26 | [Visitor](parte-04-comportamiento/capitulo-26-visitor/README.md#-capítulo-26---visitor) |
-| 27 | Interpreter |
+| 27 | [Interpreter](parte-04-comportamiento/capitulo-27-interpreter/README.md#-capítulo-27---interpreter) |
 
 ---
 
