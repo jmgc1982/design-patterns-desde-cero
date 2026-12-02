@@ -1,0 +1,41 @@
+@startuml
+
+skinparam classAttributeIconSize 0
+
+interface EstrategiaPago {
+    + pagar(cantidad : BigDecimal) : void
+}
+
+class ProcesadorPago {
+    - estrategia : EstrategiaPago
+    + ProcesadorPago(estrategia : EstrategiaPago)
+    + setEstrategia(estrategia : EstrategiaPago) : void
+    + procesar(cantidad : BigDecimal) : void
+}
+
+class PagoTarjeta {
+    + pagar(cantidad : BigDecimal) : void
+}
+
+class PagoPayPal {
+    + pagar(cantidad : BigDecimal) : void
+}
+
+class PagoBizum {
+    + pagar(cantidad : BigDecimal) : void
+}
+
+class Main
+
+EstrategiaPago <|.. PagoTarjeta
+EstrategiaPago <|.. PagoPayPal
+EstrategiaPago <|.. PagoBizum
+
+ProcesadorPago --> EstrategiaPago : delega
+
+Main ..> ProcesadorPago : utiliza
+Main ..> PagoTarjeta : crea
+Main ..> PagoPayPal : crea
+Main ..> PagoBizum : crea
+
+@enduml

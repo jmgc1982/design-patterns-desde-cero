@@ -1,0 +1,72 @@
+@startuml
+
+skinparam backgroundColor white
+
+skinparam activity {
+    BackgroundColor #E8F4FD
+    BorderColor #1769AA
+    FontColor #17324D
+    DiamondBackgroundColor #FFF1CD
+    DiamondBorderColor #D99A00
+}
+
+start
+
+:Identificar el problema;
+:Analizar el contexto;
+:Identificar qué cambia;
+
+if (¿Existe un problema real de diseño?) then (Sí)
+
+    if (¿Una solución sencilla es suficiente?) then (Sí)
+
+        :Aplicar solución sencilla;
+
+    else (No)
+
+        if (¿El problema está relacionado\ncon la creación de objetos?) then (Sí)
+
+            :Analizar patrones creacionales;
+
+        elseif (¿El problema está relacionado\ncon la estructura de objetos?) then (Sí)
+
+            :Analizar patrones estructurales;
+
+        elseif (¿El problema está relacionado\ncon el comportamiento?) then (Sí)
+
+            :Analizar patrones de comportamiento;
+
+        else (No)
+
+            :Analizar otras alternativas\nde diseño o arquitectura;
+
+        endif
+
+        :Comparar alternativas;
+        :Evaluar costes y beneficios;
+
+        if (¿El patrón aporta valor?) then (Sí)
+
+            :Seleccionar patrón;
+            :Implementar o refactorizar;
+
+        else (No)
+
+            :Seleccionar una alternativa\nmás adecuada;
+
+        endif
+
+    endif
+
+    :Realizar pruebas;
+    :Evaluar el resultado;
+
+else (No)
+
+    :Mantener el diseño actual;
+
+endif
+
+stop
+
+@enduml
