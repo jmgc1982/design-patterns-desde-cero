@@ -1,0 +1,27 @@
+@startuml
+
+skinparam classAttributeIconSize 0
+
+interface EstrategiaPago {
+    + pagar(cantidad : BigDecimal) : boolean
+}
+
+class PagoPayPal {
+    + pagar(cantidad : BigDecimal) : boolean
+}
+
+class PagoBancoAdapter {
+    - banco : PasarelaBancaria
+    + pagar(cantidad : BigDecimal) : boolean
+}
+
+class PasarelaBancaria {
+    + ejecutarTransaccion(centimos : long) : boolean
+}
+
+EstrategiaPago <|.. PagoPayPal
+EstrategiaPago <|.. PagoBancoAdapter
+
+PagoBancoAdapter --> PasarelaBancaria : adapta
+
+@enduml

@@ -1,0 +1,139 @@
+@startuml
+
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+top to bottom direction
+
+package "Aplicación - Facade" #E3F2FD {
+
+    class TiendaFacade {
+        - observadores : List<ObservadorPedido>
+        + comprar(id : String, total : BigDecimal, estrategia : EstrategiaPago) : Pedido
+    }
+}
+
+package "Dominio - Pedido" #F4F6F7 {
+
+    class Pedido {
+        - id : String
+        - total : BigDecimal
+        - estado : EstadoPedido
+        - observadores : List<ObservadorPedido>
+        + pagar(estrategia : EstrategiaPago) : boolean
+        + enviar() : void
+        + entregar() : void
+        + cancelar() : void
+        + getSituacion() : SituacionPedido
+        + agregarObservador(observador : ObservadorPedido) : void
+        + eliminarObservador(observador : ObservadorPedido) : void
+        - cambiarEstado(nuevoEstado : EstadoPedido) : void
+    }
+
+    enum SituacionPedido {
+        CREADO
+        PAGADO
+        ENVIADO
+        ENTREGADO
+        CANCELADO
+    }
+}
+
+package "Pagos - Strategy" #E8F5E9 {
+
+    interface EstrategiaPago {
+        + pagar(cantidad : BigDecimal) : boolean
+    }
+
+    class PagoPayPal {
+        + pagar(cantidad : BigDecimal) : boolean
+    }
+}
+
+package "Integración - Adapter" #FFF3E0 {
+
+    class PagoBancoAdapter {
+        - banco : PasarelaBancaria
+        + pagar(cantidad : BigDecimal) : boolean
+    }
+
+    class PasarelaBancaria {
+        + ejecutarTransaccion(centimos : long) : boolean
+    }
+}
+
+package "Estados - State" #F3E5F5 {
+
+    interface EstadoPedido {
+        + situacion() : SituacionPedido
+        + pagar(cantidad : BigDecimal, estrategia : EstrategiaPago) : EstadoPedido
+        + enviar() : EstadoPedido
+        + entregar() : EstadoPedido
+        + cancelar() : EstadoPedido
+    }
+
+    class EstadoCreado
+    class EstadoPagado
+    class EstadoEnviado
+    class EstadoEntregado
+    class EstadoCancelado
+}
+
+package "Notificaciones - Observer" #E0F7FA {
+
+    interface ObservadorPedido {
+        + actualizar(evento : EventoPedido) : void
+    }
+
+    class NotificadorEmail {
+        + actualizar(evento : EventoPedido) : void
+    }
+
+    class RegistroAuditoria {
+        + actualizar(evento : EventoPedido) : void
+    }
+
+    class EventoPedido <<record>> {
+        - idPedido : String
+        - estadoAnterior : SituacionPedido
+        - estadoActual : SituacionPedido
+    }
+}
+
+class Main <<Cliente>>
+
+Main ..> TiendaFacade
+Main ..> EstrategiaPago
+
+TiendaFacade ..> Pedido : crea y coordina
+TiendaFacade --> "0..*" ObservadorPedido : configura
+TiendaFacade ..> EstrategiaPago : recibe
+
+Pedido --> "1" EstadoPedido : estado actual
+Pedido ..> SituacionPedido
+Pedido ..> EstrategiaPago : utiliza
+Pedido --> "0..*" ObservadorPedido : notifica
+Pedido ..> EventoPedido : crea
+
+EstrategiaPago <|.. PagoPayPal
+EstrategiaPago <|.. PagoBancoAdapter
+
+PagoBancoAdapter --> PasarelaBancaria : adapta
+
+EstadoPedido <|.. EstadoCreado
+EstadoPedido <|.. EstadoPagado
+EstadoPedido <|.. EstadoEnviado
+EstadoPedido <|.. EstadoEntregado
+EstadoPedido <|.. EstadoCancelado
+
+EstadoPedido ..> SituacionPedido
+EstadoCreado ..> EstrategiaPago : ejecuta pago
+
+ObservadorPedido <|.. NotificadorEmail
+ObservadorPedido <|.. RegistroAuditoria
+
+ObservadorPedido ..> EventoPedido
+EventoPedido ..> SituacionPedido
+
+@enduml

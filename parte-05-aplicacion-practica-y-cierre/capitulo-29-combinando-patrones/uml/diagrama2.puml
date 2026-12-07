@@ -1,0 +1,16 @@
+@startuml
+
+[*] --> CREADO
+
+CREADO --> PAGADO : pagar [aceptado]
+CREADO --> CREADO : pagar [rechazado]
+CREADO --> CANCELADO : cancelar
+
+PAGADO --> ENVIADO : enviar
+
+ENVIADO --> ENTREGADO : entregar
+
+ENTREGADO --> [*]
+CANCELADO --> [*]
+
+@enduml

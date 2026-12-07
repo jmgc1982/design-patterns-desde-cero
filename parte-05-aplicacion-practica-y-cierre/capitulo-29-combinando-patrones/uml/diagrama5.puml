@@ -1,0 +1,53 @@
+@startuml
+
+start
+
+:Identificar los problemas del sistema;
+
+:Separar responsabilidades;
+
+:Seleccionar posibles soluciones;
+
+if (¿Existen varios problemas de diseño?) then (Sí)
+
+    :Identificar patrones candidatos;
+
+    if (¿Resuelven problemas diferentes?) then (Sí)
+
+        :Diseñar su colaboración;
+
+        :Analizar dependencias;
+
+        if (¿La combinación aporta valor?) then (Sí)
+
+            :Implementar progresivamente;
+
+            :Realizar pruebas unitarias;
+
+            :Realizar pruebas de integración;
+
+            :Evaluar el resultado;
+
+        else (No)
+
+            :Simplificar el diseño;
+
+        endif
+
+    else (No)
+
+        :Comparar alternativas;
+
+        :Seleccionar la solución más adecuada;
+
+    endif
+
+else (No)
+
+    :Considerar una solución directa\no un único patrón;
+
+endif
+
+stop
+
+@enduml

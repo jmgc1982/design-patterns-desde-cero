@@ -100,7 +100,7 @@ La serie está organizada en **5 Partes y 31 Capítulos**.
 | # | Capítulo |
 |---:|---|
 | 28 | [¿Cómo elegir el patrón adecuado?](parte-05-aplicacion-practica-y-cierre/capitulo-28-como-elegir-el-patron-adecuado/README.md#-capítulo-28---cómo-elegir-el-patrón-adecuado) |
-| 29 | Combinando patrones de diseño |
+| 29 | [Combinando patrones de diseño](parte-05-aplicacion-practica-y-cierre/capitulo-29-combinando-patrones/README.md#-capítulo-29---combinando-patrones) |
 | 30 | Errores habituales al aplicar patrones |
 | 31 | Proyecto final aplicando varios patrones |
 

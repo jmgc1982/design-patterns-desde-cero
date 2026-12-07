@@ -1,0 +1,60 @@
+@startuml
+
+autonumber
+
+actor Cliente
+
+participant TiendaFacade as Facade
+participant Pedido
+participant EstadoCreado as State
+participant PagoBancoAdapter as Adapter
+participant PasarelaBancaria as Banco
+participant NotificadorEmail as Email
+participant RegistroAuditoria as Auditoria
+
+Cliente -> Facade : comprar(id, total, estrategia)
+
+Facade -> Pedido : crear pedido
+
+Facade -> Pedido : agregarObservador(email)
+Facade -> Pedido : agregarObservador(auditoria)
+
+Facade -> Pedido : pagar(estrategia)
+
+Pedido -> State : pagar(total, estrategia)
+
+State -> Adapter : pagar(total)
+
+Adapter -> Adapter : convertir EUR a céntimos
+
+Adapter -> Banco : ejecutarTransaccion(centimos)
+
+Banco --> Adapter : resultado
+
+Adapter --> State : resultado
+
+alt Pago aceptado
+
+    State --> Pedido : EstadoPagado
+
+    Pedido -> Pedido : cambiarEstado(PAGADO)
+
+    Pedido -> Email : actualizar(evento)
+
+    Pedido -> Auditoria : actualizar(evento)
+
+    Pedido --> Facade : true
+
+    Facade --> Cliente : pedido PAGADO
+
+else Pago rechazado
+
+    State --> Pedido : EstadoCreado
+
+    Pedido --> Facade : false
+
+    Facade --> Cliente : pedido CREADO
+
+end
+
+@enduml
