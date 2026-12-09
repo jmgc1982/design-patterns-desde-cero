@@ -1,0 +1,23 @@
+@startuml
+hide footbox
+
+actor Cliente
+participant Pedido
+participant "Método de pago" as Pago
+participant "Suscriptor de correo" as Correo
+
+Cliente -> Pedido : pagar(metodo)
+alt El pedido ya está pagado
+    Pedido --> Cliente : YA_PAGADO
+else El pedido está pendiente
+    Pedido -> Pago : cobrar(importe)
+    Pago --> Pedido : resultado del cobro
+    alt Cobro aceptado
+        Pedido -> Pedido : cambiar estado a PAGADO
+        Pedido -> Correo : alPagarse(id)
+        Pedido --> Cliente : CONFIRMADO
+    else Cobro rechazado
+        Pedido --> Cliente : RECHAZADO
+    end
+end
+@enduml
