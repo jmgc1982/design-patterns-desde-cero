@@ -1,0 +1,32 @@
+@startuml
+hide footbox
+
+actor Cliente
+participant "TiendaFacade" as Tienda
+participant "Pedido" as Pedido
+participant "Tarjeta" as Tarjeta
+participant "Banco" as Banco
+participant "Suscriptor de correo" as Correo
+
+Cliente -> Tienda : confirmarCompra(pedido, tarjeta)
+Tienda -> Pedido : pagar(tarjeta)
+Pedido -> Tarjeta : cobrar(49.90)
+Tarjeta -> Banco : cargarCentimos(4990)
+Banco --> Tarjeta : true
+Tarjeta --> Pedido : true
+Pedido -> Pedido : pasar de PENDIENTE a PAGADO
+Pedido --> Tienda : CONFIRMADO
+Tienda -> Tienda : guardar aviso pendiente
+Tienda --> Cliente : CONFIRMADO
+
+group Primer despacho
+    Tienda -> Correo : alPagarse("PED-31")
+    Correo --> Tienda : false
+end
+
+group Segundo despacho
+    Tienda -> Correo : alPagarse("PED-31")
+    Correo --> Tienda : true
+    Tienda -> Tienda : retirar el aviso entregado
+end
+@enduml
